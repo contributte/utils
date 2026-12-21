@@ -95,7 +95,6 @@ class Annotations
 		if (
 			$r instanceof ReflectionMethod && !$r->isPrivate()
 			&& (!$r->isConstructor() || !empty($annotations['inheritdoc'][0])) // @phpstan-ignore-line
-			&& $type !== null
 		) {
 			try {
 				$inherited = self::getAnnotations(new ReflectionMethod((string) get_parent_class($type), $member));
